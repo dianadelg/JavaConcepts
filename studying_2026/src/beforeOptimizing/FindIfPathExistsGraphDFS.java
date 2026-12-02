@@ -3,7 +3,7 @@ package beforeOptimizing;
 import java.util.ArrayList;
 import java.util.List;
 
-public class FindIfPathExistsGraph {
+public class FindIfPathExistsGraphDFS {
 	
 	/*
 	 * There is a bi-directional graph with n vertices, where each vertex is labeled from 0 to n - 1 (inclusive). 

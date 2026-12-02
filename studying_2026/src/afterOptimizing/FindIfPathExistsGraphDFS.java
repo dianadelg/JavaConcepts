@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.Deque;
 import java.util.List;
 
-public class FindIfPathExistsGraph {
+public class FindIfPathExistsGraphDFS {
 
 	/*
 	 * There is a bi-directional graph with n vertices, where each vertex is labeled
