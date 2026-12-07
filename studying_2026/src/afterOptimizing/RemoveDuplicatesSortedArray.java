@@ -4,7 +4,7 @@ public class RemoveDuplicatesSortedArray {
 //	Given an integer array nums sorted in non-decreasing order, remove the duplicates in-place 
 //	such that each unique element appears only once. The relative order of the elements should be kept the same.
 //
-//	Consider the number of unique elements in nums to be k​​​​​​​​​​​​​​. After removing duplicates, return the number of unique elements k.
+//	Consider the number of unique elements in nums to be k. After removing duplicates, return the number of unique elements k.
 //
 //	The first k elements of nums should contain the unique numbers in sorted order. The remaining elements beyond index 
 //	k - 1 can be ignored.
@@ -15,35 +15,29 @@ public class RemoveDuplicatesSortedArray {
 //			It does not matter what you leave beyond the returned k (hence they are underscores).
 	
     public static int removeDuplicates(int[] nums) {
-    	//sorted makes me think pointers
-    	//must do in place
-    	
-//    	i = explores every number.
-//    	k = where the next unique number belongs
-    	
-        int k = 1;
+        // Sorted array + in-place compaction -> read/write pointers.
+        // LeetCode guarantees at least one element.
+        // The first element is already retained at index 0.
+        int read = 1;  // Next element to examine.
+        int write = 1; // Next available position for a unique value.
 
-        for (int i = 1; i < nums.length; i++) {
-            if (nums[i] != nums[i - 1]) {
-                nums[k] = nums[i];
-                k++;
+        while (read < nums.length) {
+            // Keep the current value only if it differs from the previous one.
+            if (nums[read] != nums[read - 1]) {
+                nums[write] = nums[read];
+                write++;
             }
+            // Always advance read, whether we keep or skip the element.
+            read++;
         }
+        return write; // Number of distinct elements.
+    }
 
-//        for(int num: nums) {
-//        	System.out.print(num+  " ");
-//        }
-//    	System.out.println();
-//    	
-        return k;
-        
+    public static void main(String[] args) {
+        int[] test = {0,0,1,1,1,2,2,3,3,4};
+        System.out.println(removeDuplicates(test));
     }
-    
-    public static void main (String[] args) {
-    	int[] test = {0,0,1,1,1,2,2,3,3,4};
-    	System.out.println(removeDuplicates(test));
-    }
-    
+
     /*
      * ============================================================
      * REMOVE DUPLICATES FROM SORTED ARRAY
@@ -75,40 +69,40 @@ public class RemoveDuplicatesSortedArray {
      *
      * THE TWO POINTERS
      * ----------------
-     * i = read pointer
+     * read = read pointer
      *
-     *      Explores every element in the array.
+     *      Examines each remaining element, starting at index 1.
      *
-     * k = write pointer
+     * write = write pointer
      *
      *      Points to where the NEXT unique value belongs.
      *
      *
      * MEMORY RULE
      * -----------
-     *      i reads.
+     *      read reads.
      *
-     *      k writes.
+     *      write writes.
      *
      *
-     * WHY IS nums[k] ALWAYS THE CORRECT PLACE TO WRITE?
+     * WHY IS nums[write] ALWAYS THE CORRECT PLACE TO WRITE?
      * -------------------------------------------------
-     * k is NOT just another pointer.
+     * write is NOT just another pointer.
      *
-     * k represents:
+     * write represents:
      *
      *      The number of unique values we've found so far.
      *
      * This is guaranteed by our invariant:
      *
-     *      nums[0 ... k-1]
+     *      nums[0 ... write-1]
      *
      * already contains every unique value we've discovered,
      * packed together in sorted order.
      *
      * Since arrays are zero-indexed:
      *
-     *      If k = 3,
+     *      If write = 3,
      *
      * we've already found 3 unique values.
      *
@@ -122,21 +116,21 @@ public class RemoveDuplicatesSortedArray {
      *
      * which is exactly:
      *
-     *      nums[k]
+     *      nums[write]
      *
      * After writing the new value:
      *
-     *      nums[k] = nums[i];
+     *      nums[write] = nums[read];
      *
      * we increment:
      *
-     *      k++;
+     *      write++;
      *
      * because we've now found one more unique value.
      *
-     * Think of k as:
+     * Think of write as:
      *
-     *      "The first empty slot immediately after all of
+     *      "The next available slot immediately after all of
      *       the unique values."
      *
      *
@@ -148,7 +142,7 @@ public class RemoveDuplicatesSortedArray {
      *
      * Initially:
      *
-     *      k = 1
+     *      write = 1
      *
      * Why?
      *
@@ -170,21 +164,21 @@ public class RemoveDuplicatesSortedArray {
      *
      * We've found 2 unique values, so:
      *
-     *      k = 2
+     *      write = 2
      *
      * The next unique value now belongs at index 2.
      *
      * Every time we discover a new unique value:
      *
-     *      - write it into nums[k]
-     *      - increment k
+     *      - write it into nums[write]
+     *      - increment write
      *
-     * k always stays one position past the last unique value.
+     * write always stays one position past the last unique value.
      *
      *
-     * WHY DOES k START AT 1?
+     * WHY DOES write START AT 1?
      * ----------------------
-     * The first element is automatically unique because there
+     * The first element is automatically retained because there
      * is nothing before it to compare against.
      *
      * Therefore:
@@ -195,26 +189,26 @@ public class RemoveDuplicatesSortedArray {
      *
      * So:
      *
-     *      k = 1
+     *      write = 1
      *
      * means the next unique value should be written at index 1.
      *
      *
-     * WHY DOES i START AT 1?
+     * WHY DOES read START AT 1?
      * ----------------------
      * Each element is compared with the element immediately
      * before it:
      *
-     *      nums[i] != nums[i - 1]
+     *      nums[read] != nums[read - 1]
      *
-     * Therefore i must begin at index 1.
+     * Therefore read must begin at index 1.
      *
      *
      * MAIN DECISION
      * -------------
      * Every iteration asks:
      *
-     *      "Is nums[i] different from nums[i - 1]?"
+     *      "Is nums[read] different from nums[read - 1]?"
      *
      * If NO:
      *
@@ -226,21 +220,21 @@ public class RemoveDuplicatesSortedArray {
      *
      *      New unique value.
      *
-     *      Copy it to nums[k].
+     *      Copy it to nums[write].
      *
-     *      Increment k.
+     *      Increment write.
      *
      *
      * CORE LOGIC
      * ----------
      *
-     *      if (nums[i] != nums[i - 1]) {
-     *          nums[k] = nums[i];
-     *          k++;
+     *      if (nums[read] != nums[read - 1]) {
+     *          nums[write] = nums[read];
+     *          write++;
      *      }
      *
      *
-     * WHY COMPARE WITH nums[i - 1]?
+     * WHY COMPARE WITH nums[read - 1]?
      * -----------------------------
      * Since the array is sorted, equal values are grouped
      * together.
@@ -260,7 +254,16 @@ public class RemoveDuplicatesSortedArray {
      *      2 != 1 -> new value
      *
      *
-     * WHAT nums[k] = nums[i] DOES
+     * WHY COMPARING WITH THE PREVIOUS INDEX IS SAFE
+     * --------------------------------------------
+     * write never moves ahead of read. A copy either writes
+     * to the current index or to an earlier index.
+     * Therefore, when read advances, its previous index
+     * still holds the original value from the last iteration.
+     * The next available slot is not literally empty; its
+     * existing value can be overwritten when we retain a value.
+     *
+     * WHAT nums[write] = nums[read] DOES
      * ---------------------------
      * It copies the newly discovered unique value into the
      * next available position at the front of the array.
@@ -284,18 +287,18 @@ public class RemoveDuplicatesSortedArray {
      *
      *      [0,1,2,1,1,2]
      *
-     * Only the first k positions matter.
+     * Only the first write positions matter.
      *
      *
      * IMPORTANT: VALUES VS INDICES
      * ----------------------------
-     * nums[i] is a VALUE.
+     * nums[read] is a VALUE.
      *
-     * i is an INDEX.
+     * read is an INDEX.
      *
-     * nums[k] is a VALUE stored at index k.
+     * nums[write] is a VALUE stored at index write.
      *
-     * k is an INDEX.
+     * write is an INDEX.
      *
      * Never do:
      *
@@ -307,7 +310,7 @@ public class RemoveDuplicatesSortedArray {
      *
      * To move through the array:
      *
-     *      i++
+     *      read++
      *
      * changes the INDEX.
      *
@@ -316,35 +319,35 @@ public class RemoveDuplicatesSortedArray {
      * ---------
      * At the start of every iteration:
      *
-     *      nums[0 ... k - 1]
+     *      nums[0 ... write - 1]
      *
      * contains every unique value we've found so far,
      * packed together in sorted order with no gaps.
      *
-     * k equals the number of unique values found so far.
+     * write equals the number of unique values found so far.
      *
      * Because arrays are zero-indexed,
      *
-     *      k
+     *      write
      *
-     * is also the first empty position immediately after
+     * is also the next available position immediately after
      * the compacted unique values.
      *
      * Therefore, whenever we discover a new unique value,
-     * it MUST be written into nums[k].
+     * it MUST be written into nums[write].
      *
      *
-     * WHY RETURN k?
+     * WHY RETURN write?
      * -------------
-     * k represents BOTH:
+     * write represents BOTH:
      *
      *      1. the number of unique values found
      *
-     *      2. the next empty write position
+     *      2. the next available write position
      *
      * If:
      *
-     *      k = 5
+     *      write = 5
      *
      * then the meaningful part of the array is:
      *
@@ -357,11 +360,11 @@ public class RemoveDuplicatesSortedArray {
      * -----------------------
      * 1. Accept the first value as unique.
      *
-     * 2. Set k = 1.
+     * 2. Set read = 1 and write = 1.
      *
-     * 3. Read every remaining value using i.
+     * 3. Read every remaining value using read.
      *
-     * 4. Compare nums[i] with nums[i-1].
+     * 4. Compare nums[read] with nums[read-1].
      *
      * 5. If they're equal:
      *
@@ -369,13 +372,13 @@ public class RemoveDuplicatesSortedArray {
      *
      * 6. If they're different:
      *
-     *      Copy nums[i] into nums[k].
+     *      Copy nums[read] into nums[write].
      *
-     *      Increment k.
+     *      Increment write.
      *
-     * 7. Continue until the end.
+     * 7. Advance read after every iteration until the end.
      *
-     * 8. Return k.
+     * 8. Return write.
      *
      *
      * TRACE
@@ -386,9 +389,9 @@ public class RemoveDuplicatesSortedArray {
      *
      * Start:
      *
-     *      k = 1
+     *      read = 1, write = 1
      *
-     * i = 1:
+     * read = 1:
      *
      *      0 == 0
      *
@@ -396,33 +399,33 @@ public class RemoveDuplicatesSortedArray {
      *
      *      Skip.
      *
-     * i = 2:
+     * read = 2:
      *
      *      1 != 0
      *
      *      nums[1] = 1
      *
-     *      k = 2
+     *      write = 2
      *
-     * i = 3:
-     *
-     *      1 == 1
-     *
-     *      Skip.
-     *
-     * i = 4:
+     * read = 3:
      *
      *      1 == 1
      *
      *      Skip.
      *
-     * i = 5:
+     * read = 4:
+     *
+     *      1 == 1
+     *
+     *      Skip.
+     *
+     * read = 5:
      *
      *      2 != 1
      *
      *      nums[2] = 2
      *
-     *      k = 3
+     *      write = 3
      *
      * Continue for 3 and 4.
      *
@@ -486,7 +489,7 @@ public class RemoveDuplicatesSortedArray {
      *
      * means:
      *
-     *      nums[i] != nums[i - 1]
+     *      nums[read] != nums[read - 1]
      *
      *
      * RELATED PROBLEMS
@@ -502,7 +505,7 @@ public class RemoveDuplicatesSortedArray {
      *
      * RUNTIME
      * -------
-     * i visits every element exactly once.
+     * read visits every element after index 0 exactly once.
      *
      * Every operation inside the loop is O(1).
      *
@@ -525,28 +528,27 @@ public class RemoveDuplicatesSortedArray {
      * CLEAN TEMPLATE
      * --------------
      *
-     * int k = 1;
+     * int read = 1;
+     * int write = 1;
      *
-     * for (int i = 1; i < nums.length; i++) {
-     *
-     *     if (nums[i] != nums[i - 1]) {
-     *
-     *         nums[k] = nums[i];
-     *
-     *         k++;
+     * while (read < nums.length) {
+     *     if (nums[read] != nums[read - 1]) {
+     *         nums[write] = nums[read];
+     *         write++;
      *     }
+     *     read++;
      * }
      *
-     * return k;
+     * return write;
      *
      *
      * FINAL MEMORY PHRASE
      * -------------------
      *      Sorted means duplicates are adjacent.
      *
-     *      i reads every value.
+     *      read examines every remaining value.
      *
-     *      k is the first empty slot after all unique values.
+     *      write is the next available slot after all unique values.
      *
      *      Copy only NEW values.
      */
