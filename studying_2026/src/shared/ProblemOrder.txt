@@ -25,3 +25,4 @@
 25. Number of Islands -- MEDIUM, iterative DFS, graphs
 26. Find if Path Exists in Graph BFS -- EASY, another approach to Find if Path Exists, BFS
 27. Binary Search - EASY, sorting and searching
+28. Remove Element - EASY, two pointers, array manipulation
