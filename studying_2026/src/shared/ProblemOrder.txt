@@ -21,9 +21,10 @@
 21. Rotting Oranges -- MEDIUM, grid, multisource BFS
 22. Valid Palindrome -- EASY, strings
 23. Find if Path Exists in Graph DFS -- EASY, graphs, iterative DFS
-24. Merge Two Sorted Arrays -- EASY, arrays, merging backwards
+24. Merge Two Sorted Arrays -- EASY, arrays, merging backwards, reverse merge, backwards pointers read and write
 25. Number of Islands -- MEDIUM, iterative DFS, graphs
 26. Find if Path Exists in Graph BFS -- EASY, another approach to Find if Path Exists, BFS
 27. Binary Search - EASY, sorting and searching
-28. Remove Element - EASY, two pointers, array manipulation
-29. Remove Zeroes - EASY, two pointers, read and write, array manipulation
+28. Remove Element - EASY, two pointers, array manipulation, one pointer backwards, one forwards; READ AND WRITE
+39. Move Zeroes - EASY, two pointers, read and write, swapping, array manipulation
+30. Two Sum II - MEDIUM, two pointers from both ends
