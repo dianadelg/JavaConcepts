@@ -38,7 +38,7 @@ public class LongestSubstring {
 		//               R
 		
 		int l = 0; //for the L. You'd think we'd do the same for R....but alas. Will use this for for loop
-		for(int r=0; r<s.length(); r++) { //using this -- makes it O(n). If we used a while here, not guaranteed to be O(n)
+		for(int r=0; r<s.length(); r++) { //using this -- makes it O(n). 
 			//in here, will use a while loop -- "to make sure window is valid" == move until something is true/remove when not
 			while(chars.contains(s.charAt(r))) { //while the current R letter is in the set meaning we've seen it/invalid
 				//so when we've already seen this letter
@@ -65,7 +65,7 @@ public class LongestSubstring {
 		System.out.println(lengthOfLongestSubstring("abcabc"));
 		System.out.println(lengthOfLongestSubstring("bbbbb"));
 		System.out.println(lengthOfLongestSubstring("pwwkew"));
-		System.out.println(lengthOfLongestSubstring("abcde")); //this only works as a weird side effect, because we should reset every j
+		System.out.println(lengthOfLongestSubstring("abcde"));
 	}
 
 	
