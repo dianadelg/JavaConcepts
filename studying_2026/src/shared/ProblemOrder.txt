@@ -12,7 +12,7 @@
 12. GroupAnagrams -- MEDIUM, canonical representation (Signature) + HashMap Grouping
 13. SlidingWindowVariable -- MEDIUM, interview prep working on sliding window variable length window (longestsubstring revisited)
 14. Maximum Average Subarray I -- EASY, fixed sliding window, not using a set
-15. Maximum Subarray - MEDIUM, Kadane's algo
+15. Maximum Subarray - MEDIUM, Kadane's algo OR sliding window fixed (see alternate way)
 16. Subarray Sum Equals K -- MEDIUM, prefix sum
 17. RemoveDuplicates -- my own, used for interviews
 18. MergeIntervals -- MEDIUM, intervals
@@ -28,3 +28,4 @@
 28. Remove Element - EASY, two pointers, array manipulation, one pointer backwards, one forwards; READ AND WRITE
 39. Move Zeroes - EASY, two pointers, read and write, swapping, array manipulation
 30. Two Sum II - MEDIUM, two pointers from both ends
+31. Minimum Size Subarray Sum - MEDIUM, variable sliding window
