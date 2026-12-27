@@ -53,5 +53,10 @@ public class MinSizeSubarraySum {
 		// Return 0 if we never found a valid window.
 		return smallest == Integer.MAX_VALUE ? 0 : smallest;
 	}
+	
+	/*
+	 * NOTE: super important
+	 * In our sliding window problems, the inner while loop increases the left pointer to SHRINK the window.
+	 */
 
 }
