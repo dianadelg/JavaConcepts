@@ -29,3 +29,4 @@
 39. Move Zeroes - EASY, two pointers, read and write, swapping, array manipulation
 30. Two Sum II - MEDIUM, two pointers from both ends
 31. Minimum Size Subarray Sum - MEDIUM, variable sliding window
+32. Longest Repeating Character Replacement - MEDIUM, Variable sliding window, character frequencies

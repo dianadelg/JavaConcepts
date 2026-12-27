@@ -119,6 +119,12 @@ Use fixed sliding window when:
 - exactly k elements
 - k consecutive values
 
+NOTE:
+As a default rule for variable-size sliding window problems:
+- Outer for loop → expand using right.
+- Inner while loop → shrink using left.
+It's not universal, but it's an excellent starting template for the problems we're learning. Fixed-size windows typically don't require an inner while loop to shrink.
+
 --------------------------Variable size window----------------------------------
 Size changes depending on condition
 The window grows while valid and shrinks when invalid.
