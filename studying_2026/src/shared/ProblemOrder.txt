@@ -30,3 +30,4 @@
 30. Two Sum II - MEDIUM, two pointers from both ends
 31. Minimum Size Subarray Sum - MEDIUM, variable sliding window
 32. Longest Repeating Character Replacement - MEDIUM, Variable sliding window, character frequencies
+33. Subarray Sum Equals K - Prefix sum

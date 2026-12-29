@@ -10,6 +10,13 @@ So [ 1 2 1 2] -- prefix sums [0, 1, 3, 4, 6]
 4 = [1, 2, 1]
 6 = [1, 2, 1, 2]
 
+Prefix array convention	Subarray sum formula
+With an initial zero	prefix[right + 1] - prefix[left]
+Without an initial zero	prefix[right] - prefix[left - 1] (special handling when left is 0)
+Both work when used consistently.
+
+Since we've learned the version with an initial zero, let's stick with that.
+
 
 
 /*
@@ -463,6 +470,7 @@ So [ 1 2 1 2] -- prefix sums [0, 1, 3, 4, 6]
  *
  * That's why we store COUNTS instead of just true/false.
  */
+ 
  
  /*
  * INTERVIEW QUESTION
