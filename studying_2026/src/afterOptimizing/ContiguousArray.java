@@ -32,7 +32,7 @@ public class ContiguousArray {
 				currentSum--;
 			} else {
 				currentSum++;
-			}
+			}//this is the equivalent to transforming 0 to -1 as we go, without modifying the input array or creating a new array
 
 			if (!map.containsKey(currentSum)) {
 
@@ -53,5 +53,46 @@ public class ContiguousArray {
 	//Time complexity: O(n) expected.
 
 	//Auxiliary space complexity: O(n), since we could encounter a different running total at every position.
+	
+	/*
+	 * This approach makes more sense to me, but it does require modifying the input array. We need to clarify if we can do this
+	 * in this problem, we can
+	 * 
+	 * public static int findMaxLength(int[] nums) {
+
+    // Transform the problem into finding
+    // the longest subarray with sum 0.
+    for (int i = 0; i < nums.length; i++) {
+        if (nums[i] == 0) {
+            nums[i] = -1;
+        }
+    }
+
+    int sum = 0;
+    int maxLength = 0;
+
+    // Key: prefix sum
+    // Value: earliest index
+    Map<Integer, Integer> map = new HashMap<>();
+
+    map.put(0, -1);
+
+    for (int i = 0; i < nums.length; i++) {
+
+        sum += nums[i];
+
+        if (map.containsKey(sum)) {
+            int earliestIndex = map.get(sum);
+            int length = i - earliestIndex;
+
+            maxLength = Math.max(maxLength, length);
+        } else {
+            map.put(sum, i);
+        }
+    }
+
+    return maxLength;
+}
+	 */
 
 }
